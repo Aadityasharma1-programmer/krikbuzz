@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pitch-950: #060d0b;
+  --color-pitch-900: #0a1512;
+  --color-pitch-850: #0f1f1a;
+  --color-pitch-800: #142a23;
+  --color-pitch-700: #1c3a30;
+  --color-stadium-gold: #f5c542;
+  --color-stadium-emerald: #10b981;
+  --color-stadium-red: #ef4444;
+  --color-stadium-cyan: #22d3ee;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 185, 129, 0.14), transparent 70%),
+    linear-gradient(180deg, #060c0a 0%, #08120f 55%, #060b09 100%);
+  background-attachment: fixed;
+  color: #f1f5f3;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(16, 33, 27, 0.88) 0%, rgba(10, 21, 18, 0.94) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.scoreboard-frame {
+  background: linear-gradient(135deg, rgba(14, 34, 27, 0.96) 0%, rgba(9, 20, 17, 0.98) 55%, rgba(16, 26, 22, 0.96) 100%);
+  border: 1px solid rgba(245, 197, 66, 0.25);
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@keyframes scorePulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.animate-score-pulse {
+  animation: scorePulse 380ms ease-out;
+}
+
+@keyframes livePing {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.35); }
+}
+
+.animate-live-ping {
+  animation: livePing 1.8s ease-in-out infinite;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.4);
+}

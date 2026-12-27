@@ -1,0 +1,27 @@
+{
+  "name": "krikbuzz-live-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm run dev --workspace=@krikbuzz/api",
+    "dev:web": "npm run dev --workspace=@krikbuzz/web",
+    "build": "npm run build --workspace=@krikbuzz/shared && npm run build --workspace=@krikbuzz/api && npm run build --workspace=@krikbuzz/web",
+    "start": "npm run start --workspace=@krikbuzz/api",
+    "test": "node --import tsx --test tests/cricket.test.ts",
+    "test:integration": "node --import tsx --test tests/integration/api.test.ts",
+    "test:contract": "node --import tsx --test tests/contract/contract.test.ts",
+    "test:load": "node --import tsx tests/load/ws-load.ts",
+    "test:all": "npm test && npm run test:integration && npm run test:contract",
+    "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
+    "prisma:push": "prisma db push --schema=prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema=prisma/schema.prisma"
+  }
+}
